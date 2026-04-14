@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Výuková karta KPR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #eee; padding: 20px; }
+
+  .page {
+    width: 210mm;
+    min-height: 148mm;
+    background: white;
+    margin: 0 auto 20px auto;
+    padding: 8mm 10mm;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* PŘEDNÍ STRANA */
+  .front-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #2E5FA3;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .front-header h1 {
+    font-size: 18px;
+    color: #2E5FA3;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .front-header .subtitle {
+    font-size: 11px;
+    color: #666;
+    text-align: right;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step {
+    border-radius: 8px;
+    padding: 7px 9px;
+    border-left: 4px solid;
+  }
+  .step-1 { border-color: #E8A020; background: #FFF8EC; }
+  .step-2 { border-color: #2E5FA3; background: #EEF3FB; }
+  .step-3 { border-color: #C0392B; background: #FDECEC; }
+  .step-4 { border-color: #27AE60; background: #EAFAF1; }
+  .step-5 { border-color: #8E44AD; background: #F5EEF8; }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .step-1 .step-num { background: #E8A020; }
+  .step-2 .step-num { background: #2E5FA3; }
+  .step-3 .step-num { background: #C0392B; }
+  .step-4 .step-num { background: #27AE60; }
+  .step-5 .step-num { background: #8E44AD; }
+
+  .step-title {
+    font-size: 12px; font-weight: 700; color: #222;
+  }
+  .step-badge {
+    font-size: 10px; font-weight: 700; padding: 1px 6px;
+    border-radius: 10px; margin-left: 4px;
+    background: #C0392B; color: white;
+  }
+  .step ul {
+    list-style: none; padding: 0;
+  }
+  .step ul li {
+    font-size: 11px; line-height: 1.5; color: #333;
+    padding-left: 10px; position: relative; margin-bottom: 2px;
+  }
+  .step ul li::before {
+    content: "›";
+    position: absolute; left: 0;
+    font-weight: 700; color: #888;
+  }
+  .step ul li strong { font-weight: 700; color: #111; }
+  .step ul li em { font-style: italic; color: #555; }
+
+  .step-5 .inner {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+  }
+  .step-5-item {
+    font-size: 11px; line-height: 1.5; color: #333;
+    padding-left: 10px; position: relative;
+  }
+  .step-5-item::before {
+    content: "›"; position: absolute; left: 0;
+    font-weight: 700; color: #8E44AD;
+  }
+
+  .front-footer {
+    margin-top: 7px;
+    font-size: 10px;
+    color: #888;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+  }
+
+  /* ZADNÍ STRANA */
+  .back-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #2E5FA3;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .back-header h1 { font-size: 16px; color: #2E5FA3; font-weight: 700; }
+  .back-header .subtitle { font-size: 11px; color: #666; text-align: right; }
+
+  .back-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tip-box {
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .tip-box.safety { background: #FFF8EC; border-left: 4px solid #E8A020; }
+  .tip-box.app    { background: #EEF3FB; border-left: 4px solid #2E5FA3; }
+  .tip-box.aed    { background: #EAFAF1; border-left: 4px solid #27AE60; }
+  .tip-box.remember { background: #F5EEF8; border-left: 4px solid #8E44AD; }
+
+  .tip-box h3 {
+    font-size: 12px; font-weight: 700; color: #222; margin-bottom: 5px;
+  }
+  .tip-box ul { list-style: none; padding: 0; }
+  .tip-box ul li {
+    font-size: 11px; line-height: 1.5; color: #333;
+    padding-left: 10px; position: relative; margin-bottom: 2px;
+  }
+  .tip-box ul li::before {
+    content: "›"; position: absolute; left: 0; font-weight: 700; color: #888;
+  }
+  .tip-box ul li strong { font-weight: 700; }
+
+  .back-footer {
+    margin-top: 7px;
+    font-size: 10px; color: #888;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; margin: 0; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div style="text-align:center; margin-bottom: 16px;" class="print-btn">
+  <button onclick="window.print()" style="background:#2E5FA3;color:white;border:none;border-radius:8px;padding:10px 24px;font-size:15px;font-weight:700;cursor:pointer;">
+    Vytisknout kartičky
+  </button>
+  <span style="font-size:13px;color:#666;margin-left:12px;">Vytisknout oboustranně na A5 nebo A4 (2 kartičky na stránku)</span>
+</div>
+
+<!-- PŘEDNÍ STRANA -->
+<div class="page">
+  <div class="front-header">
+    <h1>KPR – Zachraň život</h1>
+    <div class="subtitle"></div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step step-1">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">BEZPEČÍ A REAKCE</div>
+      </div>
+      <ul>
+        <li>Rozhlédni se – jsi v bezpečí? <em>(auta, elektřina, pes)</em></li>
+        <li>Zatřes rameny a zakřič: <strong>„Slyšíš mě? Co se stalo?"</strong></li>
+        <li>Pokud neodpovídá: <strong>„Pomoc! Pojďte mi pomoct!"</strong></li>
+      </ul>
+    </div>
+
+    <div class="step step-2">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">DECH <span class="step-badge">Klíčový krok!</span></div>
+      </div>
+      <ul>
+        <li>Zakloň hlavu – ruka na čelo, 2 prsty pod bradu.</li>
+        <li>Dej ucho k ústům, dívej se na hrudník.</li>
+        <li><strong>Lapavé nádechy nejsou dýchání!</strong></li>
+      </ul>
+    </div>
+
+    <div class="step step-3">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">VOLÁNÍ – LINKA 155</div>
+      </div>
+      <ul>
+        <li>Volej <strong>155</strong> nebo použij app <strong>Záchranka</strong>.</li>
+        <li>Zapni hlasitý odposlech, polož telefon k hlavě.</li>
+        <li>Dělej přesně to, co říká operátor.</li>
+      </ul>
+    </div>
+
+    <div class="step step-4">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">MASÁŽ SRDCE</div>
+      </div>
+      <ul>
+        <li><strong>Kde:</strong> střed hrudníku (mezi prsy).</li>
+        <li><strong>Jak:</strong> propleť prsty, propni lokty, tlač celou vahou.</li>
+        <li><strong>Hloubka:</strong> 5–6 cm. <strong>Rytmus:</strong> <em>Rolničky, rolničky</em> 🎵</li>
+      </ul>
+    </div>
+
+    <div class="step step-5">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-title">NEPŘESTÁVEJ – tlač pořád, dokud…</div>
+      </div>
+      <div class="inner">
+        <div class="step-5-item">Nedojede záchranka a nepřevezme to za tebe.</div>
+        <div class="step-5-item">Postižený se nezačne hýbat, mluvit nebo kašlat.</div>
+        <div class="step-5-item">Úplně nepadneš vyčerpáním.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="front-footer">
+    Otočte kartičku – na druhé straně najdete tipy o bezpečnosti, aplikaci Záchranka a AED.
+  </div>
+</div>
+
+<!-- ZADNÍ STRANA -->
+<div class="page">
+  <div class="back-header">
+    <h1>Doplňující tipy</h1>
+    <div class="subtitle"></div>
+  </div>
+
+  <div class="back-grid">
+
+    <div class="tip-box safety">
+      <h3>🛡 Bezpečnost na prvním místě</h3>
+      <ul>
+        <li>Nikdy nevstupuj do nebezpečného prostoru – nedostupný zraněný čeká na záchranáře.</li>
+        <li>Pokud je zraněný v autě po nehodě, nejdřív vypni motor a zajisti auto.</li>
+        <li>U elektřiny: odpoj zdroj – nikdy se nedotýkej zraněného, dokud není proud vypnutý.</li>
+      </ul>
+    </div>
+
+    <div class="tip-box app">
+      <h3>📱 Aplikace Záchranka</h3>
+      <ul>
+        <li>Zdarma ke stažení – iOS i Android.</li>
+        <li>Tlačítko SOS – okamžitě volá 155 a odesílá GPS polohu.</li>
+        <li>Videonávod KPR přímo v aplikaci.</li>
+        <li>Lze volat i bez SIM karty.</li>
+      </ul>
+    </div>
+
+    <div class="tip-box aed">
+      <h3>⚡ Co je AED?</h3>
+      <ul>
+        <li>Automatický defibrilátor – přístroj, který pomůže obnovit srdeční rytmus.</li>
+        <li>Najdeš ho na letištích, nákupních centrech, úřadech i ve školách.</li>
+        <li>Přístroj sám říká, co máš dělat – není třeba být odborník.</li>
+        <li>Mapa AED: <strong>zachrankaapp.cz</strong></li>
+      </ul>
+    </div>
+
+    <div class="tip-box remember">
+      <h3>💜 Pamatuj si</h3>
+      <ul>
+        <li>KPR nikdy necvičíme na živém člověku – jen na figuríně nebo náhradě.</li>
+        <li>Zlomené žebro při KPR je možné – ale zachránit život je důležitější.</li>
+        <li>Není špatná KPR – špatná je žádná KPR.</li>
+        <li>Ty to zvládneš. 💪</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="back-footer">
+    Národní pedagogický institut ČR | Podpora kurikulární práce škol | Spolufinancováno Evropskou unií
+  </div>
+</div>
+
+</body>
+</html>
