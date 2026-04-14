@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co se stalo na hřišti? – Interaktivní scénář první pomoci</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #222; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .header { background: #2E5FA3; color: white; border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
+  .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 0.3rem; }
+  .header p { font-size: 14px; opacity: 0.85; }
+  .npi-badge { font-size: 11px; opacity: 0.7; margin-top: 0.5rem; }
+  .progress { font-size: 12px; color: #888; margin-bottom: 1rem; }
+  .story-box { background: white; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; border-left: 4px solid #2E5FA3; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .scene-label { font-size: 11px; font-weight: 700; color: #2E5FA3; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; }
+  .story-box p { font-size: 15px; line-height: 1.7; }
+  .question { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 1rem; line-height: 1.5; }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn { background: white; border: 1.5px solid #d0d7e3; border-radius: 10px; padding: 0.9rem 1.1rem; font-size: 14px; color: #222; cursor: pointer; text-align: left; line-height: 1.5; transition: all 0.15s; font-family: Arial, sans-serif; }
+  .choice-btn:hover { background: #eef2fb; border-color: #2E5FA3; }
+  .feedback { border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; font-size: 14px; line-height: 1.7; }
+  .feedback.good { background: #eaf5e4; border-left: 4px solid #3a7d1e; color: #254d12; }
+  .feedback.bad { background: #fdf0ec; border-left: 4px solid #c0442a; color: #7a2a18; }
+  .feedback.neutral { background: #f0f4fb; border-left: 4px solid #2E5FA3; color: #1a3560; }
+  .feedback strong { font-weight: 700; display: block; margin-bottom: 0.3rem; font-size: 15px; }
+  .end-box { background: white; border-radius: 12px; padding: 2rem; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .end-title { font-size: 20px; font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; }
+  .end-text { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 1.5rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+  .pill { background: #eef2fb; color: #2E5FA3; border-radius: 20px; font-size: 12px; font-weight: 700; padding: 5px 14px; }
+  .pill.neutral { background: #fff8e6; color: #7a5800; }
+  .restart-btn { background: #2E5FA3; color: white; border: none; border-radius: 10px; padding: 0.8rem 2rem; font-size: 15px; font-weight: 700; cursor: pointer; font-family: Arial, sans-serif; }
+  .restart-btn:hover { background: #1a3d7a; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  .badge.good { background: #eaf5e4; color: #254d12; }
+  .badge.neutral { background: #fff8e6; color: #7a5800; }
+  .footer { text-align: center; font-size: 11px; color: #aaa; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Co se stalo na hřišti?</h1>
+    <p>Interaktivní scénář – první pomoc</p>
+  </div>
+  <div id="app"></div>
+  <div class="footer">Národní pedagogický institut ČR &nbsp;|&nbsp; Podpora kurikulární práce škol &nbsp;|&nbsp; Spolufinancováno Evropskou unií</div>
+</div>
+
+<script>
+const steps = [
+  {
+    id: 0,
+    story: "Je přestávka. Tomáš (10 let) běžel po hřišti, uklouzl a spadl. Leží na zemi, drží se za koleno. Jsi nejblíž a vidíš, co se stalo.",
+    sceneLabel: "Hřiště, velká přestávka",
+    question: "Tomáš spadl. Co uděláš jako první?",
+    choices: [
+      { text: "Přiběhnu k Tomášovi a zeptám se, jestli je v pořádku.", next: 1, type: "good" },
+      { text: "Zavolám hned 155 – spadl, možná je to vážné.", next: 2, type: "bad" },
+      { text: "Půjdu pro učitele, ať to řeší on.", next: 3, type: "neutral" },
+    ]
+  },
+  {
+    id: 1,
+    feedback: { type: "good", title: "Správně!", text: "Nejdřív zjistíš, co se děje. Tomáš je při vědomí, odpovídá, vstane sám. Koleno je odřené a trochu krvácí, ale Tomáš říká, že to bolí jen trochu." },
+    question: "Koleno trochu krvácí. Jak poznáš, jestli je zranění drobné nebo vážné?",
+    choices: [
+      { text: "Podívám se – odřenina je malá, krvácení slabé, Tomáš vstane a hýbe nohou normálně.", next: 4, type: "good" },
+      { text: "Nevím, raději zavolám záchranku.", next: 5, type: "bad" },
+      { text: "Zranění vždy posoudí jen dospělý, jdu pro učitele.", next: 6, type: "neutral" },
+    ]
+  },
+  {
+    id: 2,
+    feedback: { type: "bad", title: "Pozor!", text: "Záchranná služba 155 je pro skutečně závažné stavy – bezvědomí, silné krvácení, podezření na zlomeninu, dušení. Zbytečná volání zdržují záchranáře od těch, kdo je opravdu potřebují. Nejdřív zjisti, co se děje." },
+    question: "Co uděláš teď?",
+    choices: [
+      { text: "Přiběhnu k Tomášovi a zjistím, jak je na tom.", next: 1, type: "good" },
+    ]
+  },
+  {
+    id: 3,
+    feedback: { type: "neutral", title: "Jde to i lépe.", text: "Přivolat dospělého je vždy bezpečná volba – ale nejdřív je dobré zjistit, jak na tom Tomáš je. Pokud by byl v bezvědomí nebo vážně zraněný, každá sekunda záleží." },
+    question: "Co uděláš teď?",
+    choices: [
+      { text: "Přiběhnu k Tomášovi a zjistím, jak je na tom.", next: 1, type: "good" },
+    ]
+  },
+  {
+    id: 4,
+    feedback: { type: "good", title: "Výborně!", text: "Přesně tak se posuzuje drobné zranění – pohled, pohyb, vědomí. Tomáš je v pořádku, jde o odřeninu. Teď ji potřebuješ ošetřit." },
+    question: "Co budeš potřebovat na ošetření? Vyber správnou odpověď.",
+    choices: [
+      { text: "Gumové rukavice, sterilní čtverečky nebo náplast, voda nebo dezinfekce.", next: 7, type: "good" },
+      { text: "Nic – odřeniny se neošetřují, jen se nechají zaschnout.", next: 8, type: "bad" },
+      { text: "Jen kapesník z kapsy.", next: 9, type: "bad" },
+    ]
+  },
+  {
+    id: 5,
+    feedback: { type: "bad", title: "Zkus to jinak.", text: "U drobného zranění dokážeš sám/sama posoudit základní věci – jestli je zraněný při vědomí, jestli může hýbat končetinou, jak silně krvácí. Není potřeba vždy volat záchranku." },
+    question: "Jak to posoudíš?",
+    choices: [
+      { text: "Podívám se – odřenina je malá, krvácení slabé, Tomáš vstane a hýbe nohou normálně.", next: 4, type: "good" },
+    ]
+  },
+  {
+    id: 6,
+    feedback: { type: "neutral", title: "Skoro správně.", text: "Učitel nebo jiný dospělý pomůže vždy dobře. Ale u drobného zranění zvládneš základní posouzení i ty sám/sama – a to je přesně to, co se dnes učíme." },
+    question: "Zkus posoudit zranění sám/sama.",
+    choices: [
+      { text: "Podívám se – odřenina je malá, krvácení slabé, Tomáš vstane a hýbe nohou normálně.", next: 4, type: "good" },
+    ]
+  },
+  {
+    id: 7,
+    feedback: { type: "good", title: "Správně!", text: "Rukavice chrání tebe před možnou nákazou krví – to je důležité vždy, i když zranění vypadá drobně. Sterilní čtverečky nebo náplast zajistí čisté ošetření." },
+    question: "Kde ve škole najdeš lékárničku?",
+    choices: [
+      { text: "Vím, kde lékárnička je – znám její místo ve škole.", next: 10, type: "good" },
+      { text: "Nevím, kde lékárnička je.", next: 11, type: "neutral" },
+    ]
+  },
+  {
+    id: 8,
+    feedback: { type: "bad", title: "Pozor!", text: "Odřeniny je potřeba ošetřit – vyčistit, dezinfikovat a zakrýt, aby se zabránilo infekci. Bez ošetření se může i drobná odřenina zanítit." },
+    question: "Co tedy vezmeš z lékárničky?",
+    choices: [
+      { text: "Gumové rukavice, sterilní čtverečky nebo náplast, voda nebo dezinfekce.", next: 7, type: "good" },
+    ]
+  },
+  {
+    id: 9,
+    feedback: { type: "bad", title: "Pozor!", text: "Kapesník z kapsy není sterilní – může do rány zanést bakterie. A bez rukavic se vystavuješ riziku nákazy, pokud by Tomáš měl přenosnou nemoc." },
+    question: "Co je správný postup?",
+    choices: [
+      { text: "Gumové rukavice, sterilní čtverečky nebo náplast, voda nebo dezinfekce.", next: 7, type: "good" },
+    ]
+  },
+  {
+    id: 10,
+    end: true,
+    endType: "good",
+    endTitle: "Zvládl/a jsi to!",
+    endText: "Tomáš je ošetřen a v pořádku. Ty jsi dnes prokázal/a, že víš, co dělat, když se někdo zraní.",
+    pills: ["Posoudím zranění", "Použiji rukavice", "Ošetřím odřeninu", "Znám místo lékárničky"]
+  },
+  {
+    id: 11,
+    end: true,
+    endType: "neutral",
+    endTitle: "Skoro perfektní!",
+    endText: "Postup ošetření jsi zvládl/a výborně. Jeden úkol zbývá: zjisti, kde je ve vaší škole lékárnička. Zeptej se učitele hned po hodině.",
+    pills: ["Posoudím zranění", "Použiji rukavice", "Ošetřím odřeninu", "Zjistím místo lékárničky"]
+  }
+];
+
+let current = 0;
+let stepNum = 1;
+
+function getStep(id) { return steps.find(s => s.id === id); }
+
+function render() {
+  const step = getStep(current);
+  const app = document.getElementById('app');
+  let html = '';
+
+  html += '<div class="progress">Krok ' + stepNum + '</div>';
+
+  if (step.story) {
+    html += '<div class="story-box"><div class="scene-label">' + step.sceneLabel + '</div><p>' + step.story + '</p></div>';
+  }
+
+  if (step.feedback) {
+    const f = step.feedback;
+    html += '<div class="feedback ' + f.type + '"><strong>' + f.title + '</strong>' + f.text + '</div>';
+  }
+
+  if (step.end) {
+    const good = step.endType === 'good';
+    html += '<div class="end-box">';
+    html += '<div class="badge ' + (good ? 'good' : 'neutral') + '">' + (good ? 'Hotovo!' : 'Téměř hotovo') + '</div>';
+    html += '<div class="end-title">' + step.endTitle + '</div>';
+    html += '<div class="end-text">' + step.endText + '</div>';
+    html += '<div class="pills">';
+    step.pills.forEach(p => { html += '<span class="pill ' + (good ? '' : 'neutral') + '">' + p + '</span>'; });
+    html += '</div>';
+    html += '<button class="restart-btn" onclick="restart()">Zkusit znovu od začátku</button>';
+    html += '</div>';
+    app.innerHTML = html;
+    return;
+  }
+
+  if (step.question) {
+    html += '<div class="question">' + step.question + '</div>';
+    html += '<div class="choices">';
+    step.choices.forEach(function(c) {
+      html += '<button class="choice-btn" onclick="choose(' + c.next + ')">' + c.text + '</button>';
+    });
+    html += '</div>';
+  }
+
+  app.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function choose(nextId) {
+  current = nextId;
+  stepNum++;
+  render();
+}
+
+function restart() {
+  current = 0;
+  stepNum = 1;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
